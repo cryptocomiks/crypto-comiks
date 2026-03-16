@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crypto Comiks — Tracker de Prix</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <span class="logo-icon">₿</span>
+      <span class="logo-text">Crypto<span class="accent">Comiks</span></span>
+    </div>
+    <nav class="nav-tabs" id="navTabs"></nav>
+    <div class="header-right">
+      <span class="last-update" id="lastUpdate">Mise à jour…</span>
+      <button class="btn-alert-open" id="btnAlertOpen">🔔 Alertes</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero ticker bar -->
+    <div class="ticker-bar" id="tickerBar"></div>
+
+    <!-- Main chart section -->
+    <section class="chart-section">
+      <div class="chart-header">
+        <div class="coin-info" id="coinInfo"></div>
+        <div class="range-btns">
+          <button class="range-btn active" data-range="1">24h</button>
+          <button class="range-btn" data-range="7">7j</button>
+          <button class="range-btn" data-range="30">30j</button>
+          <button class="range-btn" data-range="90">90j</button>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="priceChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Stats cards -->
+    <section class="stats-grid" id="statsGrid"></section>
+
+    <!-- All coins grid -->
+    <section class="coins-section">
+      <h2>Les 6 principales cryptos</h2>
+      <div class="coins-grid" id="coinsGrid"></div>
+    </section>
+  </main>
+
+  <!-- Alert Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>🔔 Alertes de Prix</h3>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="alert-form">
+          <div class="form-row">
+            <label>Crypto</label>
+            <select id="alertCoin"></select>
+          </div>
+          <div class="form-row">
+            <label>Condition</label>
+            <select id="alertCondition">
+              <option value="above">Au-dessus de</option>
+              <option value="below">En-dessous de</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Prix cible (USD)</label>
+            <input type="number" id="alertPrice" placeholder="ex: 50000" min="0" step="0.01" />
+          </div>
+          <button class="btn-add-alert" id="btnAddAlert">Ajouter l'alerte</button>
+        </div>
+        <div class="alerts-list" id="alertsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
